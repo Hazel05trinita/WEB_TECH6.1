@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Calculator</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+            width: 750px;
+            max-width: 95%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #3742fa;
+            margin-bottom: 10px;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            width: 130px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .percentages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .percentages div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        button {
+            background: #3742fa;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px 0;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2f3542;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .results div {
+            background: #f1f2f6;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .rent {
+            color: red;
+        }
+
+        .accessories {
+            color: green;
+        }
+
+        .emergency {
+            color: orange;
+        }
+
+        .saving {
+            color: blue;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Budget Calculator App</h1>
+        <p>Enter Amount to Manage</p>
+        <input type="number" id="amount" placeholder="Enter amount" >
+
+        <h3>How would you like to divide your money?</h3>
+        <div class="percentages">
+            <div>
+                <label>Room Rent(%)</label>
+                <input type="number" id="rent" value="10" >
+            </div>
+            <div>
+                <label>Accessories(%)</label>
+                <input type="number" id="accessories" value="40" >
+            </div>
+            <div>
+                <label>Emergency(%)</label>
+                <input type="number" id="emergency" value="20" >
+            </div>
+            <div>
+                <label>Saving(%)</label>
+                <input type="number" id="saving" value="30" >
+            </div>
+        </div>
+
+        <button id="evaluate">Evaluate My Money</button>
+
+        <div class="results">
+            <div>Room Rent <br><span class="rent">Rs.0.00</span></div>
+            <div>Accessories <br><span class="accessories">Rs.0.00</span></div>
+            <div>Emergency <br><span class="emergency">Rs.0.00</span></div>
+            <div>Saving <br><span class="saving">Rs.0.00</span></div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#evaluate").click(function () {
+                let amount = parseFloat($("#amount").val());
+                let rent = parseFloat($("#rent").val());
+                let accessories = parseFloat($("#accessories").val());
+                let emergency = parseFloat($("#emergency").val());
+                let saving = parseFloat($("#saving").val());
+
+                let totalPercent = rent + accessories + emergency + saving;
+
+                if (isNaN(amount) || amount <= 0) {
+                    alert("Please enter a valid amount!");
+                    return;
+                }
+                if (totalPercent !== 100) {
+                    alert("The total percentage must be exactly 100%!");
+                    return;
+                }
+
+                let rentAmt = (amount * rent / 100).toFixed(2);
+                let accAmt = (amount * accessories / 100).toFixed(2);
+                let emerAmt = (amount * emergency / 100).toFixed(2);
+                let saveAmt = (amount * saving / 100).toFixed(2);
+
+                $(".rent").text("Rs." + rentAmt);
+                $(".accessories").text("Rs." + accAmt);
+                $(".emergency").text("Rs." + emerAmt);
+                $(".saving").text("Rs." + saveAmt);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
